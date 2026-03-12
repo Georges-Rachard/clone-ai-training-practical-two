@@ -1,5 +1,5 @@
 const { tasks } = require('./data');
-const { incrementTaskCount, decrementTaskCount } = require('./stats');
+const { incrementTaskCount, incrementCompletedCount, decrementCompletedCount } = require('./stats');
 
 let nextId = 100;
 
@@ -47,10 +47,10 @@ async function updateTaskStatus(id, newStatus) {
   task.status = newStatus;
 
   if (oldStatus !== 'completed' && newStatus === 'completed') {
-    await incrementTaskCount();
+    await incrementCompletedCount();
   }
   if (oldStatus === 'completed' && newStatus !== 'completed') {
-    await decrementTaskCount();
+    await decrementCompletedCount();
   }
 
   return task;
